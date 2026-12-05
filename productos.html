@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productos y Solicitud - Granja Avícola 5 POINTS</title>
     <link rel="stylesheet" href="estilos.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header id="encabezado-principal">
@@ -12,7 +13,7 @@
             <img src="logo.png" alt="Logo Granja Avícola Cylicomtech" class="logo-sitio">
             <div>
                 <h1>Productos Avícolas</h1>
-                <p class="subtitulo">Catálogo de producción y maqueta de solicitud</p>
+                <p class="subtitulo">Catálogo de producción y solicitud de pedidos</p>
             </div>
         </div>
         <nav aria-label="Navegación principal">
@@ -26,22 +27,32 @@
     <main id="contenido-principal">
         <section class="tarjeta">
             <h2>Productos disponibles en granja</h2>
+            <div class="campo-form buscador-productos">
+               <label for="buscar-producto">Buscar producto:</label>
+               <input type="search" id="buscar-producto" placeholder="Escribe el nombre de un producto...">
+            </div>
             <ul class="lista-productos">
                 <li><strong>Cartones de huevos</strong> &mdash; Producción fresca diaria por unidad o cartón.</li>
                 <li><strong>Aves</strong> &mdash; Lotes seleccionados según etapa y disponibilidad.</li>
                 <li><strong>Gallinaza</strong> &mdash; Subproducto orgánico aprovechable para suelos y cultivos.</li>
             </ul>
+            <p id="sin-resultados" hidden>No se encontraron productos.</p>
             <p class="accion-enlace">
                 Volver a la <a href="index.html">página de bienvenida</a>.
             </p>
         </section>
 
         <section class="tarjeta">
-            <h2>Formulario de consulta / pedido (maquetado)</h2>
-            <form id="formulario-pedido" action="#" method="get">
+            <h2>Formulario de consulta / pedido</h2>
+            <form id="formulario-pedido" action="#" method="get" novalidate>
                 <div class="campo-form">
                     <label for="nombre-cliente">Nombre o cliente:</label>
                     <input type="text" id="nombre-cliente" name="nombre-cliente" placeholder="Ej. Cliente Genérico o nombre">
+                </div>
+
+                <div class="campo-form">
+                    <label for="correo-cliente">Correo electronico:</label>
+                    <input type="email" id="correo-cliente" name="correo-cliente" placeholder="Ej. cliente@gmail.com">
                 </div>
 
                 <div class="campo-form">
@@ -65,6 +76,7 @@
                 </div>
 
                 <button type="submit" class="btn-enviar">Enviar solicitud</button>
+                <div id="mensaje-formulario" role="status"></div>
             </form>
         </section>
     </main>

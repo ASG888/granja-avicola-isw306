@@ -86,19 +86,26 @@ a:hover {
     margin: 0 auto;
     max-width: 900px;
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .lista-nav a {
+    display: block;
     color: #fef3c7;
     text-decoration: none;
-    padding: 6px 12px;
+    padding: 10px 12px;
     border-radius: 4px;
     background-color: rgba(255, 255, 255, 0.12);
 }
 
+.lista-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .lista-nav a:hover {
-    background-color: #d97706;
+    background-color: #934009;
     color: #ffffff;
 }
 
@@ -141,10 +148,13 @@ a:hover {
 .campo-form select,
 .campo-form textarea {
     padding: 9px 11px;
-    border: 1px solid #b8c7b5;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    border: 1px solid #677b65;
     border-radius: 5px;
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     background-color: #fcfdfb;
 }
 
@@ -162,6 +172,49 @@ a:hover {
 
 .btn-enviar:hover {
     background-color: #1e4620;
+}
+
+:focus-visible {
+    outline: 3px solid #1e4620;
+    outline-offset: 3px;
+}
+
+.lista-nav a:focus-visible {
+    outline-color: #fef3c7;
+}
+
+@media (max-width: 600px) {
+    #encabezado-principal {
+        padding: 16px;
+    }
+
+    .contenedor-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .lista-nav li {
+        flex: 1 0 auto;
+        text-align: center;
+    }
+
+    .tarjeta {
+        padding: 16px;
+    }
+
+    .btn-enviar {
+        align-self: stretch;
+        min-height: 44px;
+    }
 }
 
 .titulo-participantes {

@@ -9,7 +9,7 @@
 <body>
     <header id="encabezado-principal">
         <div class="contenedor-header">
-            <img src="logo.png" alt="Logo Granja Avícola Cylicomtech" class="logo-sitio">
+            <img src="logo.png" alt="Logo Granja Avícola 5 POINTS" class="logo-sitio">
             <div>
                 <h1>Productos Avícolas</h1>
                 <p class="subtitulo">Catálogo de producción y maqueta de solicitud</p>
@@ -18,7 +18,7 @@
         <nav aria-label="Navegación principal">
             <ul class="lista-nav">
                 <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos y Pedido</a></li>
+                <li><a href="productos.html" aria-current="page">Productos y Pedido</a></li>
             </ul>
         </nav>
     </header>
@@ -40,8 +40,8 @@
             <h2>Formulario de consulta / pedido (maquetado)</h2>
             <form id="formulario-pedido" action="#" method="get">
                 <div class="campo-form">
-                    <label for="nombre-cliente">Nombre o cliente:</label>
-                    <input type="text" id="nombre-cliente" name="nombre-cliente" placeholder="Ej. Cliente Genérico o nombre">
+                    <label for="nombre-cliente">Nombre del cliente:</label>
+                    <input type="text" id="nombre-cliente" name="nombre-cliente" autocomplete="name" placeholder="Ej. Ana Pérez">
                 </div>
 
                 <div class="campo-form">
@@ -56,7 +56,8 @@
 
                 <div class="campo-form">
                     <label for="cantidad-estimada">Cantidad estimada:</label>
-                    <input type="number" id="cantidad-estimada" name="cantidad-estimada" min="1" placeholder="0">
+                    <input type="number" id="cantidad-estimada" name="cantidad-estimada" min="1" placeholder="Ej. 2" aria-describedby="ayuda-cantidad">
+                    <small id="ayuda-cantidad">Indica una cantidad de 1 o más.</small>
                 </div>
 
                 <div class="campo-form">
@@ -78,8 +79,10 @@
             <li>Ayleen Páez &mdash; 100083592</li>
             <li>José Miguel B. Acosta &mdash; 100091869</li>
             <li>Rawdys Alexander Arias &mdash; 100081085</li>
+            <li>Sangell Nehemías Contreras &mdash; 100094569</li>
             <li>Sebastián Hernández &mdash; 100076524</li>
             <li>Yusthyn Espinal &mdash; 100083651</li>
         </ul>
     </footer>
 </body>
+</html>

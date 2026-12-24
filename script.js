@@ -18,54 +18,72 @@ function mostrarMensaje(texto, tipo) {
     mensaje.className = tipo;
 }
 
-// Obtener el formulario
+function errorDeCampo(campo) {
+    const valor = campo.value.trim();
+    switch (campo.id) {
+        case "nombre-cliente":
+            return validarCampo(valor) ? "" : "Escribe tu nombre.";
+        case "correo-cliente":
+            return validarCorreo(valor) && !campo.validity.typeMismatch
+                ? "" : "Escribe un correo válido, por ejemplo ana@ejemplo.com.";
+        case "tipo-producto":
+            return validarCampo(valor) ? "" : "Selecciona un producto.";
+        case "cantidad-estimada":
+            return Number.isSafeInteger(Number(valor)) && Number(valor) >= 1
+                ? "" : "Indica una cantidad entera de 1 o más.";
+        default:
+            return "";
+    }
+}
+
+function actualizarError(campo) {
+    const error = errorDeCampo(campo);
+    const aviso = document.getElementById("error-" + campo.id);
+    aviso.textContent = error;
+    aviso.hidden = !error;
+    campo.setAttribute("aria-invalid", String(Boolean(error)));
+    return Boolean(error);
+}
+
 const formulario = document.getElementById("formulario-pedido");
-
-// Comprobar que el formulario existe en la página
 if (formulario) {
+    const campos = Array.from(formulario.querySelectorAll("[required]"));
+    formulario.addEventListener("input", function(evento) {
+        mostrarMensaje("", "");
+        if (evento.target.hasAttribute("aria-invalid")) {
+            actualizarError(evento.target);
+        }
+    });
+
     formulario.addEventListener("submit", function(evento) {
-
         evento.preventDefault();
-
-        const nombre = document.getElementById("nombre-cliente").value;
-        const correo = document.getElementById("correo-cliente").value;
-        const producto = document.getElementById("tipo-producto").value;
-        const cantidad = document.getElementById("cantidad-estimada").value;
-
-        if (!validarCampo(nombre)) {
-            mostrarMensaje("Debe ingresar su nombre.", "mensaje-error");
-            return;
-        }
-
-        if (!validarCorreo(correo.trim())) {
-            mostrarMensaje("Debe ingresar un correo electrónico válido.", "mensaje-error");
-            return;
-        }
-
-        if (!validarCampo(producto)) {
-            mostrarMensaje("Debe seleccionar un producto.", "mensaje-error");
-            return;
-        }
-
-        if (!validarCampo(cantidad) || Number(cantidad) < 1 || !Number.isInteger(Number(cantidad))) {
-            mostrarMensaje("Debe ingresar una cantidad entera mayor que cero.", "mensaje-error");
+        const errores = campos.filter(actualizarError);
+        if (errores.length) {
+            mostrarMensaje(errores.length === 1 ? "Revisa el campo indicado."
+                : "Revisa los " + errores.length + " campos indicados.", "mensaje-error");
+            errores[0].focus();
             return;
         }
 
         mostrarMensaje("Solicitud validada correctamente.", "mensaje-exito");
-
         formulario.reset();
+        campos.forEach(campo => campo.removeAttribute("aria-invalid"));
     });
+}
+
+function normalizarBusqueda(texto) {
+    return texto.trim().toLowerCase().normalize("NFD").replace(/\u0301/g, "");
 }
 
 // Función para filtrar los productos
 function filtrarProductos(busqueda, productos) {
+    const consulta = normalizarBusqueda(busqueda);
     let encontrados = 0;
 
     productos.forEach(function(producto) {
-        const texto = producto.textContent.toLowerCase();
+        const texto = normalizarBusqueda(producto.textContent);
 
-        if (texto.includes(busqueda.toLowerCase().trim())) {
+        if (texto.includes(consulta)) {
             producto.hidden = false;
             encontrados++;
         } else {
@@ -73,7 +91,13 @@ function filtrarProductos(busqueda, productos) {
         }
     });
 
-    document.getElementById("sin-resultados").hidden = encontrados > 0;
+    const estado = document.getElementById("resultados");
+    if (!encontrados) {
+        estado.textContent = "No se encontraron productos.";
+    } else {
+        estado.textContent = encontrados === 1 ? "1 producto encontrado"
+            : encontrados + " productos encontrados";
+    }
 }
 
 // Obtener el buscador y la lista de productos
@@ -82,6 +106,7 @@ const listaProductos = document.querySelectorAll(".lista-productos li");
 
 // Detectar cuando el usuario escribe
 if (buscador) {
+    filtrarProductos(buscador.value, listaProductos);
     buscador.addEventListener("input", function() {
         filtrarProductos(buscador.value, listaProductos);
     });

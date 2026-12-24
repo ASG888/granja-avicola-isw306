@@ -36,7 +36,7 @@
                 <li><strong>Aves</strong> &mdash; Lotes seleccionados según etapa y disponibilidad.</li>
                 <li><strong>Gallinaza</strong> &mdash; Subproducto orgánico aprovechable para suelos y cultivos.</li>
             </ul>
-            <p id="sin-resultados" hidden>No se encontraron productos.</p>
+            <p id="resultados" role="status"></p>
             <p class="accion-enlace">
                 Volver a la <a href="index.html">página de bienvenida</a>.
             </p>
@@ -47,31 +47,35 @@
             <form id="formulario-pedido" action="#" method="get" novalidate>
                 <div class="campo-form">
                     <label for="nombre-cliente">Nombre o cliente:</label>
-                    <input type="text" id="nombre-cliente" name="nombre-cliente" placeholder="Ej. Cliente Genérico o nombre">
+                    <input type="text" id="nombre-cliente" name="nombre-cliente" required aria-describedby="error-nombre-cliente" placeholder="Ej. Cliente Genérico o nombre">
+                    <small class="error-campo" id="error-nombre-cliente" hidden></small>
                 </div>
 
                 <div class="campo-form">
-                    <label for="correo-cliente">Correo electronico:</label>
-                    <input type="email" id="correo-cliente" name="correo-cliente" placeholder="Ej. cliente@gmail.com">
+                    <label for="correo-cliente">Correo electrónico:</label>
+                    <input type="email" id="correo-cliente" name="correo-cliente" required aria-describedby="error-correo-cliente" placeholder="Ej. cliente@gmail.com">
+                    <small class="error-campo" id="error-correo-cliente" hidden></small>
                 </div>
 
                 <div class="campo-form">
                     <label for="tipo-producto">Producto de interés:</label>
-                    <select id="tipo-producto" name="tipo-producto">
+                    <select id="tipo-producto" name="tipo-producto" required aria-describedby="error-tipo-producto">
                         <option value="">Seleccione una opción</option>
                         <option value="huevos">Cartones de huevos</option>
                         <option value="aves">Aves</option>
                         <option value="gallinaza">Gallinaza</option>
                     </select>
+                    <small class="error-campo" id="error-tipo-producto" hidden></small>
                 </div>
 
                 <div class="campo-form">
                     <label for="cantidad-estimada">Cantidad estimada:</label>
-                    <input type="number" id="cantidad-estimada" name="cantidad-estimada" min="1" placeholder="0">
+                    <input type="number" id="cantidad-estimada" name="cantidad-estimada" required aria-describedby="error-cantidad-estimada" min="1" placeholder="Ej. 2">
+                    <small class="error-campo" id="error-cantidad-estimada" hidden></small>
                 </div>
 
                 <div class="campo-form">
-                    <label for="notas-adicionales">Observaciones:</label>
+                    <label for="notas-adicionales">Observaciones (opcional):</label>
                     <textarea id="notas-adicionales" name="notas-adicionales" rows="3" placeholder="Detalles adicionales..."></textarea>
                 </div>
 

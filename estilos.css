@@ -211,8 +211,18 @@ a:hover {
     border-color: #2e6f2d;
 }
 
-#sin-resultados {
-    color: #b45309;
+.campo-form [aria-invalid="true"] {
+    border-color: #b91c1c;
+    outline-offset: 3px;
+}
+
+.error-campo {
+    color: #991b1b;
+    font-size: 0.95rem;
+}
+
+#resultados {
+    color: #1e4620;
     font-weight: 600;
     text-align: center;
     padding: 10px;
